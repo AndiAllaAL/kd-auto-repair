@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K&D Auto Repair | Professional Auto Services in Saugus</title>
+    <style>
+        /* --- Color Palette & Variables --- */
+        :root {
+            --primary: #d32f2f; /* Automotive Red */
+            --primary-dark: #b71c1c;
+            --secondary: #1a237e; /* Trustworthy Dark Blue */
+            --dark: #212121;
+            --light: #f5f5f5;
+            --white: #ffffff;
+            --gray: #757575;
+            --gold: #ffb300;
+        }
+
+        /* --- Global Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: var(--dark);
+            background-color: var(--white);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn-nav {
+            background-color: var(--primary);
+            color: var(--white) !important;
+            padding: 0.5rem 1.2rem;
+            border-radius: 4px;
+        }
+
+        .btn-nav:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&q=80&w=1200') no-repeat center center/cover;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn-main {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-main:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* --- Services Section --- */
+        .services {
+            padding: 5rem 0;
+            background-color: var(--light);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            color: var(--secondary);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary);
+            margin: 10px auto 0;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            padding: 2.5rem 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        /* --- Reviews Section --- */
+        .reviews {
+            padding: 5rem 0;
+            background-color: var(--white);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .review-card {
+            background-color: var(--light);
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+            position: relative;
+        }
+
+        .stars {
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .review-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+            color: #444;
+        }
+
+        .reviewer-name {
+            font-weight: bold;
+            color: var(--secondary);
+            font-size: 0.95rem;
+        }
+
+        .review-platform {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        /* --- Booking Section --- */
+        .booking {
+            padding: 5rem 0;
+            background-color: var(--light);
+        }
+
+        .booking-flex {
+            display: flex;
+            gap: 4rem;
+            align-items: flex-start;
+        }
+
+        .booking-info {
+            flex: 1;
+        }
+
+        .booking-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .info-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .info-item strong {
+            display: block;
+            color: var(--dark);
+        }
+
+        .booking-form-container {
+            flex: 1;
+            background-color: var(--white);
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-top: 5px solid var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--dark);
+            color: var(--white);
+            padding: 2rem 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .booking-flex { flex-direction: column; }
+            .hero-content h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="container nav">
+            <div class="logo">K&D <span>Auto Repair</span></div>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#book">Contact</a></li>
+                <li><a href="#book" class="btn-nav">Book Appointment</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Reliable Auto Repair You Can Trust</h1>
+            <p>Professional maintenance, diagnostics, and repairs in Saugus, MA. Keeping you safely on the road.</p>
+            <a href="#book" class="btn-main">Schedule a Service</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="services-grid">
+                
+                <div class="service-card">
+                    <div class="service-icon">🔧</div>
+                    <h3>General Maintenance</h3>
+                    <p>Oil changes, tune-ups, filter replacements, and fluid checks to keep your vehicle running smoothly.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🚗</div>
+                    <h3>Brake Services</h3>
+                    <p>Complete brake inspections, pad and rotor replacements, and brake fluid flushes for your safety.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">💻</div>
+                    <h3>Computer Diagnostics</h3>
+                    <p>Check engine light on? We use state-of-the-art diagnostic tools to accurately pinpoint issues.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🛞</div>
+                    <h3>Tires & Alignment</h3>
+                    <p>Tire rotations, flat repairs, wheel balancing, and precision alignments for extended tire life.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">❄️</div>
+                    <h3>AC & Heating</h3>
+                    <p>Climate control system diagnostics, recharges, and repairs to ensure your comfort in any weather.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🔋</div>
+                    <h3>Battery & Electrical</h3>
+                    <p>Battery testing, replacement, starter and alternator repairs to make sure your car starts every time.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="reviews">
+        <div class="container">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <div class="reviews-grid">
+
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"I had a flat tire a few weeks ago, I visited K&D auto repair in Saugus which is a local business close to my home. The owner/mechanic was busy with another bigger work, but he quickly attended to me and got me back on the road!"</p>
+                    <p class="reviewer-name">Rupak S.</p>
+                    <p class="review-platform">Verified Customer Review</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Fair pricing and incredibly honest mechanics. They diagnosed a check engine light that another shop tried to overcharge me for. K&D fixed it quickly and saved me hundreds."</p>
+                    <p class="reviewer-name">Michael M.</p>
+                    <p class="review-platform">Local Guide Review</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Brought my car in for front brakes and an oil change. Professional service, done on time, and great customer service. Will definitely be bringing my car back here."</p>
+                    <p class="reviewer-name">Sarah T.</p>
+                    <p class="review-platform">Verified Customer Review</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking & Info Section -->
+    <section id="book" class="booking">
+        <div class="container">
+            <h2 class="section-title">Book An Appointment</h2>
+            
+            <div class="booking-flex">
+                <!-- Shop Details -->
+                <div class="booking-info">
+                    <h3>Visit Our Shop</h3>
+                    <p style="margin-bottom: 2rem;">Stop by or call us directly. We’re local, reliable, and always ready to help get your car back in peak shape.</p>
+                    
+                    <div class="info-item">
+                        <strong>📍 Address</strong>
+                        <p>74 Hamilton St, Saugus, MA 01906</p>
+                    </div>
+
+                    <div class="info-item">
+                        <strong>📞 Phone</strong>
+                        <p>+1 (781) 558-5113</p>
+                    </div>
+
+                    <div class="info-item">
+                        <strong>⏰ Hours</strong>
+                        <p>Monday - Friday: 8:00 AM – 5:00 PM<br>
+                        Saturday: 8:00 AM – 4:00 PM<br>
+                        Sunday: Closed</p>
+                    </div>
+                </div>
+
+                <!-- Appointment Form -->
+                <div class="booking-form-container">
+                    <form onsubmit="alert('Thank you! K&D Auto Repair will confirm your appointment shortly.'); return false;">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" required placeholder="John Doe">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" required placeholder="(555) 555-5555">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="service">Select Service Needed</label>
+                            <select id="service" required>
+                                <option value="">-- Choose a Service --</option>
+                                <option value="oil-change">Oil Change & Maintenance</option>
+                                <option value="brakes">Brake Repair</option>
+                                <option value="diagnostics">Check Engine / Diagnostics</option>
+                                <option value="tires">Tire Service</option>
+                                <option value="other">Other Repair</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="date">Preferred Date</label>
+                            <input type="date" id="date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="notes">Vehicle Year, Make, & Model / Notes</label>
+                            <textarea id="notes" rows="3" placeholder="e.g., 2018 Honda Civic - Needs front brakes checked"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-main" style="width: 100%;">Request Appointment</button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 K&D Auto Repair. All Rights Reserved. | Saugus, MA</p>
+        </div>
+    </footer>
+
+</body>
+</html>
